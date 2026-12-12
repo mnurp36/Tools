@@ -1,0 +1,9 @@
+{
+  "name": "NEXUS SYSTEM X",
+  "short_name": "NEXUS X",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#081426",
+  "description": "AI assistant dengan mode offline dan sinkronisasi Supabase"
+}

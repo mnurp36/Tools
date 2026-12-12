@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <title>NEXUS SYSTEM X — ULTIMATE 7.0</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">N</div><div><b>NEXUS</b><small>SYSTEM X · 7.0</small></div></div>
+      <button class="new-chat" id="newChat">＋ Percakapan baru</button>
+      <div class="nav-label">MENU UTAMA</div>
+      <button class="nav active" data-view="assistant">✦ AI Assistant</button>
+      <button class="nav" data-view="saved">▤ Catatan tersimpan</button>
+      <button class="nav" data-view="settings">⚙ Pengaturan</button>
+      <div class="side-bottom">
+        <div class="status"><span class="dot"></span><span id="connectionText">Mode offline siap</span></div>
+        <button class="nav" id="authButton">⇥ Masuk / Daftar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div><b id="pageTitle">AI Assistant</b><small>Asisten pribadi NEXUS</small></div>
+        <span class="version">ULTIMATE 7.0</span>
+      </header>
+
+      <section class="view active" id="assistantView">
+        <div class="welcome" id="welcome">
+          <div class="orb">✦</div>
+          <p class="eyebrow">NEXUS INTELLIGENCE</p>
+          <h1>Apa yang bisa saya bantu?</h1>
+          <p class="muted">Tanyakan sesuatu, minta ide, atau buat rencana. Saat internet tidak tersedia, mode offline tetap bisa menjawab pertanyaan dasar.</p>
+          <div class="suggestions">
+            <button class="suggestion">Jelaskan apa itu HTML dengan mudah</button>
+            <button class="suggestion">Buat jadwal belajar coding</button>
+            <button class="suggestion">Berikan ide proyek Python pemula</button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1" placeholder="Tulis pesan untuk NEXUS..." maxlength="4000"></textarea>
+          <div class="composer-bottom"><span>Jangan masukkan password atau data rahasia.</span><button class="send" type="submit" id="sendButton">Kirim ↑</button></div>
+        </form>
+      </section>
+
+      <section class="view" id="savedView">
+        <div class="section-head"><p class="eyebrow">LOCAL STORAGE</p><h1>Catatan tersimpan</h1><p class="muted">Catatan disimpan di perangkat ini. Kamu bisa menyinkronkannya setelah masuk dan mengatur Supabase.</p></div>
+        <form id="noteForm" class="note-form"><input id="noteTitle" maxlength="80" placeholder="Judul catatan" required><textarea id="noteBody" maxlength="3000" placeholder="Tulis catatan..." required></textarea><button class="primary">Simpan catatan</button></form>
+        <div id="notesList" class="notes-list"></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="section-head"><p class="eyebrow">CONTROL CENTER</p><h1>Pengaturan</h1><p class="muted">Atur koneksi cloud dan akunmu.</p></div>
+        <div class="settings-card">
+          <h3>Koneksi Supabase</h3>
+          <label>Project URL<input id="supabaseUrl" placeholder="https://xxxx.supabase.co"></label>
+          <label>Publishable / anon key<input id="supabaseKey" placeholder="Supabase anon key" autocomplete="off"></label>
+          <button class="primary" id="saveConfig">Simpan konfigurasi</button>
+          <p class="hint">Gunakan hanya publishable/anon key di aplikasi. Jangan pernah memasukkan service_role key di sini.</p>
+        </div>
+        <div class="settings-card">
+          <h3>AI online</h3>
+          <p class="muted">AI online memakai Supabase Edge Function bernama <code>nexus-ai</code>. Tanpa konfigurasi server, aplikasi tetap berjalan dengan mode offline.</p>
+          <div class="status"><span class="dot" id="aiDot"></span><span id="aiStatus">AI online belum dikonfigurasi</span></div>
+        </div>
+        <div class="settings-card">
+          <h3>Akun</h3><p id="accountInfo" class="muted">Belum masuk.</p>
+          <button class="secondary" id="signOut">Keluar dari akun</button>
+        </div>
+        <div class="settings-card">
+          <h3>Privasi</h3><p class="hint">Riwayat percakapan dan catatan disimpan lokal pada perangkat. Jika sinkronisasi diaktifkan, data juga dikirim ke Supabase milikmu. Hindari menyimpan informasi sensitif.</p>
+          <button class="danger" id="clearLocal">Hapus data lokal</button>
+        </div>
+      </section>
+      <footer>© 2026 NEXUS SYSTEM X · Dibuat untuk belajar dan produktivitas</footer>
+    </main>
+  </div>
+
+  <dialog id="authDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Tutup">✕</button></form>
+    <p class="eyebrow">NEXUS ACCOUNT</p><h2 id="authTitle">Masuk akun</h2>
+    <form id="authForm" class="auth-form">
+      <input type="email" id="authEmail" placeholder="Email" required>
+      <input type="password" id="authPassword" placeholder="Password (minimal 6 karakter)" minlength="6" required>
+      <button class="primary" id="authSubmit">Masuk</button>
+    </form>
+    <button class="text-button" id="toggleAuth">Belum punya akun? Daftar</button>
+    <p class="hint" id="authMessage">Perlu konfigurasi Supabase terlebih dahulu.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
